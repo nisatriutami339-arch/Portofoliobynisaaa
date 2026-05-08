@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nisatriutami Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to bottom,#fff8fb,#f7fff8);
+color:#444;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* CURSOR */
+
+.cursor{
+width:24px;
+height:24px;
+border:2px solid #efbdd1;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:9999;
+backdrop-filter:blur(4px);
+box-shadow:0 0 15px rgba(239,189,209,.5);
+transition:.12s;
+}
+
+.cursor-dot{
+width:6px;
+height:6px;
+background:#d8e8d7;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+/* BACKGROUND */
+
+.bg-blur{
+position:fixed;
+inset:0;
+z-index:-2;
+overflow:hidden;
+}
+
+.blob{
+position:absolute;
+filter:blur(100px);
+opacity:.55;
+animation:float 10s ease-in-out infinite;
+}
+
+.blob1{
+width:400px;
+height:400px;
+background:#ffdbe8;
+top:-100px;
+left:-80px;
+}
+
+.blob2{
+width:350px;
+height:350px;
+background:#d8f1dc;
+right:-100px;
+top:30%;
+}
+
+.blob3{
+width:300px;
+height:300px;
+background:#ffeef5;
+bottom:-100px;
+left:30%;
+}
+
+@keyframes float{
+0%{transform:translateY(0px)}
+50%{transform:translateY(-30px)}
+100%{transform:translateY(0px)}
+}
+
+/* SPARKLES */
+
+.sparkle{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white;
+animation:sparkle 5s linear infinite;
+opacity:.6;
+}
+
+@keyframes sparkle{
+0%{
+transform:translateY(0px) scale(0);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-100px) scale(1.5);
+opacity:0;
+}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:24px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(255,255,255,.2);
+}
+
+.logo{
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#e8a9c3;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:#666;
+font-size:14px;
+letter-spacing:1px;
+transition:.4s;
+}
+
+nav a:hover{
+color:#e8a9c3;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+padding:140px 8% 80px;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:40px;
+position:relative;
+}
+
+.hero-left h1{
+font-family:'Cormorant Garamond',serif;
+font-size:120px;
+line-height:.9;
+font-weight:600;
+color:#2d2d2d;
+}
+
+.hero-left h1 span{
+color:#e8a9c3;
+}
+
+.typing{
+margin-top:20px;
+font-size:20px;
+color:#777;
+height:30px;
+}
+
+.hero-left p{
+margin-top:35px;
+line-height:2;
+font-size:17px;
+max-width:550px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+margin-top:40px;
+}
+
+.btn{
+padding:16px 32px;
+border-radius:50px;
+text-decoration:none;
+font-size:14px;
+letter-spacing:1px;
+transition:.4s;
+}
+
+.btn-primary{
+background:#efbdd1;
+color:white;
+box-shadow:0 15px 30px rgba(239,189,209,.4);
+}
+
+.btn-primary:hover{
+transform:translateY(-5px);
+}
+
+.btn-secondary{
+background:rgba(255,255,255,.4);
+backdrop-filter:blur(10px);
+color:#666;
+border:1px solid rgba(255,255,255,.4);
+}
+
+.hero-right{
+position:relative;
+display:flex;
+justify-content:center;
+}
+
+.hero-image{
+width:430px;
+position:relative;
+animation:float 5s ease-in-out infinite;
+filter:drop-shadow(0 30px 40px rgba(0,0,0,.08));
+}
+
+.glow{
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#ffd9e8,transparent);
+filter:blur(60px);
+z-index:-1;
+}
+
+/* SECTION */
+
+section{
+padding:120px 8%;
+position:relative;
+}
+
+.title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.title h2{
+font-family:'Cormorant Garamond',serif;
+font-size:72px;
+font-weight:600;
+color:#2d2d2d;
+}
+
+.title p{
+margin-top:10px;
+color:#888;
+letter-spacing:2px;
+}
+
+/* ABOUT */
+
+.about-layout{
+max-width:1100px;
+margin:auto;
+line-height:2.3;
+font-size:17px;
+}
+
+.about-quote{
+font-family:'Great Vibes',cursive;
+font-size:58px;
+color:#e8a9c3;
+margin-bottom:30px;
+}
+
+/* SKILLS */
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:30px;
+}
+
+.skill-card{
+background:rgba(255,255,255,.35);
+backdrop-filter:blur(18px);
+padding:35px;
+border-radius:35px;
+transition:.5s;
+border:1px solid rgba(255,255,255,.35);
+box-shadow:0 15px 35px rgba(0,0,0,.05);
+}
+
+.skill-card:hover{
+transform:translateY(-10px);
+box-shadow:0 25px 45px rgba(232,169,195,.15);
+}
+
+.skill-card h3{
+font-size:22px;
+margin-bottom:15px;
+}
+
+/* GALLERY */
+
+.gallery{
+columns:3 280px;
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+margin-bottom:20px;
+border-radius:30px;
+transition:.5s;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+/* SPOTIFY */
+
+.spotify-card{
+max-width:900px;
+margin:auto;
+padding:50px;
+background:rgba(255,255,255,.35);
+backdrop-filter:blur(20px);
+border-radius:40px;
+text-align:center;
+box-shadow:0 20px 45px rgba(0,0,0,.05);
+}
+
+.spotify-card h3{
+font-family:'Cormorant Garamond',serif;
+font-size:50px;
+margin-bottom:15px;
+}
+
+.spotify-card iframe{
+margin-top:30px;
+border-radius:20px;
+}
+
+/* DREAM */
+
+.dream{
+min-height:80vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+flex-direction:column;
+}
+
+.dream h2{
+font-family:'Cormorant Garamond',serif;
+font-size:90px;
+max-width:900px;
+line-height:1.1;
+font-weight:600;
+}
+
+.dream p{
+margin-top:30px;
+font-size:18px;
+max-width:700px;
+line-height:2;
+}
+
+/* CONTACT */
+
+.contact-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.contact-card{
+background:rgba(255,255,255,.35);
+backdrop-filter:blur(18px);
+padding:35px;
+border-radius:30px;
+transition:.4s;
+text-decoration:none;
+color:#555;
+}
+
+.contact-card:hover{
+transform:translateY(-8px);
+}
+
+/* FOOTER */
+
+footer{
+padding:80px 8%;
+text-align:center;
+color:#777;
+line-height:2;
+}
+
+footer h2{
+font-family:'Great Vibes',cursive;
+font-size:55px;
+color:#e8a9c3;
+margin-bottom:10px;
+}
+
+/* REVEAL */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero-left h1{
+font-size:80px;
+}
+
+.hero-image{
+width:320px;
+}
+
+.title h2{
+font-size:55px;
+}
+
+.dream h2{
+font-size:55px;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+
+
+/* FLOATING PETALS */
+
+.petal{
+position:fixed;
+top:-20px;
+width:18px;
+height:18px;
+background:linear-gradient(135deg,#fde7ef,#fff);
+border-radius:50% 50% 50% 0;
+opacity:.5;
+pointer-events:none;
+animation:petalFall linear infinite;
+filter:blur(.3px);
+}
+
+@keyframes petalFall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:.7;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* MINI STARS */
+
+.star{
+position:absolute;
+color:#f3c7d7;
+font-size:14px;
+animation:twinkle 3s infinite ease-in-out;
+opacity:.5;
+}
+
+@keyframes twinkle{
+0%{opacity:.2;transform:scale(1)}
+50%{opacity:1;transform:scale(1.3)}
+100%{opacity:.2;transform:scale(1)}
+}
+
+/* BACKGROUND TEXT */
+
+.bg-text{
+position:absolute;
+font-size:180px;
+font-family:'Cormorant Garamond',serif;
+font-weight:700;
+color:rgba(255,255,255,.35);
+line-height:.8;
+z-index:-1;
+user-select:none;
+}
+
+/* AESTHETIC LABEL */
+
+.labels{
+display:flex;
+gap:12px;
+margin-top:25px;
+flex-wrap:wrap;
+}
+
+.label{
+padding:10px 18px;
+border-radius:50px;
+background:rgba(255,255,255,.45);
+backdrop-filter:blur(12px);
+font-size:12px;
+letter-spacing:2px;
+color:#8d8d8d;
+box-shadow:0 10px 25px rgba(0,0,0,.03);
+}
+
+/* LOVE SECTION */
+
+.love-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+}
+
+.love-card{
+background:rgba(255,255,255,.4);
+padding:35px;
+border-radius:35px;
+backdrop-filter:blur(20px);
+transition:.4s;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.love-card:hover{
+transform:translateY(-8px);
+}
+
+.love-card h3{
+margin-top:15px;
+font-size:22px;
+}
+
+/* LEARNING */
+
+.learning-card{
+background:rgba(255,255,255,.4);
+padding:30px;
+border-radius:30px;
+margin-bottom:25px;
+backdrop-filter:blur(15px);
+}
+
+.progress{
+width:100%;
+height:10px;
+background:#fff;
+border-radius:50px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.progress span{
+display:block;
+height:100%;
+background:linear-gradient(to right,#efbdd1,#d8eadf);
+border-radius:50px;
+animation:load 3s ease;
+}
+
+@keyframes load{
+0%{width:0}
+}
+
+/* TIMELINE */
+
+.timeline{
+max-width:900px;
+margin:auto;
+position:relative;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:50%;
+top:0;
+width:3px;
+height:100%;
+background:linear-gradient(to bottom,#efbdd1,#d8eadf);
+}
+
+.timeline-item{
+position:relative;
+width:50%;
+padding:30px;
+}
+
+.timeline-item:nth-child(odd){
+left:0;
+text-align:right;
+}
+
+.timeline-item:nth-child(even){
+left:50%;
+}
+
+.timeline-dot{
+width:18px;
+height:18px;
+background:#efbdd1;
+border-radius:50%;
+position:absolute;
+top:40px;
+right:-10px;
+box-shadow:0 0 20px rgba(239,189,209,.7);
+}
+
+.timeline-item:nth-child(even) .timeline-dot{
+left:-9px;
+}
+
+.timeline-content{
+background:rgba(255,255,255,.45);
+padding:30px;
+border-radius:30px;
+backdrop-filter:blur(15px);
+box-shadow:0 10px 25px rgba(0,0,0,.04);
+}
+
+/* MOODBOARD */
+
+.moodboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.mood-item{
+position:relative;
+overflow:hidden;
+border-radius:35px;
+}
+
+.mood-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.6s;
+}
+
+.mood-item:hover img{
+transform:scale(1.08);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(to top,rgba(255,255,255,.5),transparent);
+display:flex;
+align-items:end;
+padding:25px;
+font-size:18px;
+color:#555;
+}
+
+/* FLOATING WA */
+
+.floating-wa{
+position:fixed;
+right:25px;
+bottom:25px;
+width:70px;
+height:70px;
+border-radius:50%;
+background:rgba(255,255,255,.55);
+backdrop-filter:blur(20px);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+text-decoration:none;
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+animation:float 3s infinite ease-in-out;
+z-index:999;
+}
+
+
+
+/* MUSIC PLAYER */
+
+.music-player{
+position:fixed;
+bottom:110px;
+right:25px;
+background:rgba(255,255,255,.55);
+backdrop-filter:blur(20px);
+padding:14px 22px;
+border-radius:50px;
+display:flex;
+align-items:center;
+gap:12px;
+cursor:pointer;
+z-index:999;
+box-shadow:0 10px 30px rgba(0,0,0,.06);
+transition:.4s;
+border:1px solid rgba(255,255,255,.4);
+}
+
+.music-player:hover{
+transform:translateY(-5px) scale(1.02);
+box-shadow:0 15px 35px rgba(239,189,209,.2);
+}
+
+.music-icon{
+font-size:20px;
+animation:float 3s infinite ease-in-out;
+}
+
+#music-text{
+font-size:14px;
+color:#777;
+letter-spacing:.5px;
+}
+
+
+
+/* MOOD SECTION */
+
+.mood-status{
+max-width:900px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:30px;
+}
+
+.mood-line{
+background:rgba(255,255,255,.4);
+padding:25px;
+border-radius:30px;
+backdrop-filter:blur(15px);
+box-shadow:0 10px 25px rgba(0,0,0,.04);
+}
+
+.mood-info{
+display:flex;
+justify-content:space-between;
+margin-bottom:14px;
+font-size:17px;
+color:#666;
+}
+
+.line-bg{
+width:100%;
+height:14px;
+background:#fff;
+border-radius:50px;
+overflow:hidden;
+}
+
+.line-fill{
+height:100%;
+border-radius:50px;
+animation:load 3s ease;
+}
+
+.happy{
+width:85%;
+background:linear-gradient(to right,#efbdd1,#ffd7ea);
+}
+
+.sad{
+width:70%;
+background:linear-gradient(to right,#8cbcff,#cfe4ff);
+}
+
+.empty{
+width:45%;
+background:linear-gradient(to right,#bdbdbd,#ececec);
+}
+
+.disgust{
+width:50%;
+background:linear-gradient(to right,#9dd6a6,#dff5e2);
+}
+
+.angry{
+width:35%;
+background:linear-gradient(to right,#ff8b8b,#ffd0d0);
+}
+
+/* FAVORITE FOOD */
+
+.favorite-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+}
+
+.favorite-card{
+background:rgba(255,255,255,.42);
+padding:40px 35px;
+border-radius:35px;
+text-align:center;
+backdrop-filter:blur(15px);
+transition:.4s;
+box-shadow:0 10px 30px rgba(0,0,0,.04);
+}
+
+.favorite-card:hover{
+transform:translateY(-8px);
+}
+
+.favorite-icon{
+font-size:50px;
+margin-bottom:18px;
+}
+
+.favorite-card h3{
+font-size:24px;
+margin-bottom:15px;
+color:#555;
+}
+
+.favorite-card p{
+line-height:1.9;
+color:#777;
+}
+
+
+
+/* ABOUT SCROLL STORY */
+
+.about-layout{
+position:relative;
+padding-left:60px;
+}
+
+.scroll-type-container{
+position:absolute;
+left:0;
+top:0;
+height:100%;
+width:30px;
+display:flex;
+justify-content:center;
+}
+
+.scroll-line{
+width:3px;
+height:100%;
+background:linear-gradient(to bottom,#efbdd1,#d8eadf);
+border-radius:50px;
+opacity:.35;
+}
+
+.scroll-dot{
+position:absolute;
+width:18px;
+height:18px;
+border-radius:50%;
+background:#efbdd1;
+box-shadow:0 0 20px rgba(239,189,209,.5);
+top:0;
+animation:scrollDot 5s ease-in-out infinite;
+}
+
+@keyframes scrollDot{
+0%{top:0}
+50%{top:70%}
+100%{top:0}
+}
+
+.typewriter-scroll{
+overflow:hidden;
+white-space:nowrap;
+width:0;
+animation:typeScroll 3s steps(30,end) forwards;
+}
+
+@keyframes typeScroll{
+from{width:0}
+to{width:100%}
+}
+
+.about-text-scroll{
+opacity:.2;
+transform:translateY(20px);
+transition:1s ease;
+}
+
+.about-text-scroll.active-scroll{
+opacity:1;
+transform:translateY(0px);
+}
+
+
+
+/* PIXEL BUNNIES */
+
+.pixel-bunny{
+position:fixed;
+font-size:28px;
+z-index:20;
+pointer-events:none;
+filter:drop-shadow(0 5px 10px rgba(255,192,203,.25));
+animation:bunnyFloat 6s ease-in-out infinite;
+opacity:.85;
+}
+
+.bunny1{
+left:6%;
+bottom:12%;
+animation-delay:0s;
+}
+
+.bunny2{
+right:8%;
+top:28%;
+animation-delay:2s;
+}
+
+.bunny3{
+left:45%;
+bottom:8%;
+animation-delay:4s;
+}
+
+@keyframes bunnyFloat{
+0%{
+transform:translateY(0px) rotate(0deg);
+}
+25%{
+transform:translateY(-12px) rotate(-4deg);
+}
+50%{
+transform:translateY(0px) rotate(4deg);
+}
+75%{
+transform:translateY(-8px) rotate(-2deg);
+}
+100%{
+transform:translateY(0px) rotate(0deg);
+}
+}
+
+
+
+/* SCHOOL SECTION */
+
+.school-card{
+position:relative;
+background:rgba(255,255,255,.45);
+border-radius:40px;
+padding:45px;
+backdrop-filter:blur(20px);
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.04);
+}
+
+.school-glow{
+position:absolute;
+width:250px;
+height:250px;
+background:radial-gradient(circle,#fde7ef,transparent 70%);
+top:-80px;
+right:-50px;
+opacity:.8;
+}
+
+.school-content{
+display:flex;
+align-items:flex-start;
+gap:30px;
+position:relative;
+z-index:2;
+}
+
+.school-icon{
+width:90px;
+height:90px;
+border-radius:30px;
+background:rgba(255,255,255,.6);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:42px;
+box-shadow:0 10px 25px rgba(0,0,0,.05);
+flex-shrink:0;
+}
+
+.school-content h3{
+font-size:38px;
+margin-bottom:15px;
+color:#666;
+font-family:'Cormorant Garamond',serif;
+}
+
+.school-content p{
+line-height:2;
+color:#777;
+max-width:700px;
+margin-bottom:25px;
+}
+
+.school-button{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:14px 28px;
+background:linear-gradient(to right,#efbdd1,#d8eadf);
+text-decoration:none;
+color:#555;
+border-radius:50px;
+font-size:14px;
+letter-spacing:1px;
+box-shadow:0 10px 25px rgba(239,189,209,.2);
+transition:.4s;
+}
+
+.school-button:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+@media(max-width:768px){
+.school-content{
+flex-direction:column;
+}
+
+.school-content h3{
+font-size:28px;
+}
+}
+
+
+
+/* RESPONSIVE MOBILE */
+
+@media(max-width:768px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding:120px 25px;
+}
+
+.hero h1{
+font-size:55px;
+line-height:1;
+}
+
+.hero-image{
+width:280px;
+margin-top:40px;
+}
+
+.about-layout{
+padding-left:20px;
+}
+
+.title h2{
+font-size:42px;
+}
+
+.timeline::before{
+left:20px;
+}
+
+.timeline-item{
+width:100%;
+left:0 !important;
+padding-left:60px;
+padding-right:0;
+text-align:left !important;
+}
+
+.timeline-dot{
+left:11px !important;
+right:auto;
+}
+
+.school-content{
+flex-direction:column;
+}
+
+.favorite-grid,
+.love-grid,
+.moodboard{
+grid-template-columns:1fr;
+}
+
+.music-player{
+bottom:95px;
+right:15px;
+padding:12px 18px;
+}
+
+.floating-wa{
+width:60px;
+height:60px;
+font-size:24px;
+right:15px;
+bottom:20px;
+}
+
+.bg-text{
+font-size:90px;
+}
+
+.ending-section{
+padding:90px 25px;
+}
+
+.ending-section h2{
+font-size:38px;
+}
+
+.pixel-bunny{
+font-size:22px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<div class="bg-blur">
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+</div>
+
+<nav>
+<div class="logo">Nisatriutami</div>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="bg-text" style="top:10%;right:5%;">CREATIVE</div>
+<div class="bg-text" style="bottom:10%;left:0;">SOFT GIRL</div>
+<div class="star" style="top:18%;left:12%;">✦</div>
+<div class="star" style="top:30%;right:15%;">✦</div>
+<div class="star" style="bottom:18%;left:20%;">✦</div>
+
+<div class="hero-left reveal">
+<h1>
+Nisatri<br>
+<span>Utami</span>
+</h1>
+
+<div class="typing"></div>
+<div class="labels">
+<div class="label">DESIGNER</div>
+<div class="label">DREAMER</div>
+<div class="label">CREATIVE</div>
+</div>
+
+<p>
+Aesthetic girl who loves technology, creativity, music, traveling, and beautiful digital experiences ✨
+</p>
+
+<div class="hero-buttons">
+<a href="#about" class="btn btn-primary">Explore Story</a>
+<a href="#gallery" class="btn btn-secondary">View Gallery</a>
+</div>
+</div>
+
+<div class="hero-right reveal">
+<div class="glow"></div>
+<img src="nisaaceo.png" class="hero-image">
+</div>
+
+</section>
+
+<section id="about">
+<div class="title reveal">
+<h2>About Me</h2>
+<p>my little story 🌸</p>
+</div>
+
+<div class="about-layout reveal">
+<div class="scroll-type-container">
+<div class="scroll-line"></div>
+<div class="scroll-dot"></div>
+</div>
+<div class="about-quote typewriter-scroll">Hey! I’m Nisa ✨</div>
+
+<p class="about-text-scroll">
+I’m a super active person who loves exploring new places, listening to music, watching movies, and learning new things every day. I enjoy soft aesthetic vibes, beautiful moments, and creating things that feel meaningful and elegant 💗
+<br><br>
+Lately, I’ve been really interested in coding and website design. I love seeing how ideas slowly turn into beautiful digital experiences. Even though I’m still learning, I enjoy every step of the process and always try to improve myself little by little 🌷
+</p>
+</div>
+</section>
+
+<section>
+<div class="title reveal">
+<h2>Things I Love</h2>
+<p>little things that make me happy 🌷</p>
+</div>
+
+<div class="love-grid">
+<div class="love-card reveal"><div>✈️</div><h3>Traveling</h3></div>
+<div class="love-card reveal"><div>🎧</div><h3>Music</h3></div>
+<div class="love-card reveal"><div>🌸</div><h3>Flowers</h3></div>
+<div class="love-card reveal"><div>🌅</div><h3>Sunsets</h3></div>
+<div class="love-card reveal"><div>📸</div><h3>Editing</h3></div>
+<div class="love-card reveal"><div>🎀</div><h3>Cute Things</h3></div>
+</div>
+</section>
+
+<section>
+<div class="title reveal">
+<h2>Currently Learning</h2>
+<p>step by step everyday ✨</p>
+</div>
+
+<div class="learning-card reveal">
+<h3>HTML</h3>
+<div class="progress"><span style="width:85%"></span></div>
+</div>
+
+<div class="learning-card reveal">
+<h3>CSS</h3>
+<div class="progress"><span style="width:75%"></span></div>
+</div>
+
+<div class="learning-card reveal">
+<h3>JavaScript</h3>
+<div class="progress"><span style="width:55%"></span></div>
+</div>
+
+<div class="learning-card reveal">
+<h3>UI Design</h3>
+<div class="progress"><span style="width:80%"></span></div>
+</div>
+</section>
+
+<section>
+<div class="title reveal">
+<h2>My Journey</h2>
+<p>small steps big dreams 💗</p>
+</div>
+
+<div class="timeline">
+<div class="timeline-item reveal">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<h3>2024</h3>
+<p>My journey is built from small steps and quiet progress</p>
+</div>
+</div>
+
+<div class="timeline-item reveal">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<h3>2025</h3>
+<p>im still learning, still growing, and chasing big dreams every day</p>
+</div>
+</div>
+
+<div class="timeline-item reveal">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<h3>Future</h3>
+<p>Maybe im not there yet, but im getting closer than yesterday</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="title reveal">
+<h2>My Moodboard</h2>
+<p>pieces of my aesthetic world 🎀</p>
+</div>
+
+<div class="moodboard">
+<div class="mood-item reveal">
+<img src="pink.jpeg">
+<div class="overlay">soft moments ✦</div>
+</div>
+
+<div class="mood-item reveal">
+<img src="green.jpeg">
+<div class="overlay">dreamy vibes 🌷</div>
+</div>
+
+<div class="mood-item reveal">
+<img src="lily.jpeg">
+<div class="overlay">flowers & calm ✨</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="dream reveal">
+<h2>“soft heart, strong mind.”</h2>
+<p>living softly while chasing big dreams 🌸</p>
+</div>
+</section>
+
+<section id="skills">
+<div class="title reveal">
+<h2>Skills</h2>
+<p>things i enjoy ✨</p>
+</div>
+
+<div class="skills-grid">
+
+<div class="skill-card reveal">
+<h3>💻 HTML</h3>
+<p>Creating clean and aesthetic website structures.</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>🎨 CSS</h3>
+<p>Designing modern feminine interfaces and animations.</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>📸 Editing</h3>
+<p>Love editing photos and creating aesthetic visuals.</p>
+</div>
+
+<div class="skill-card reveal">
+<h3>✨ UI Design</h3>
+<p>Designing soft, elegant, and modern experiences.</p>
+</div>
+
+</div>
+</section>
+
+<section id="gallery">
+<div class="title reveal">
+<h2>Gallery</h2>
+<p>little moments & memories 🎀</p>
+</div>
+
+<div class="gallery reveal">
+<img src="pramuka.jpeg">
+<img src="selfie abu putih.jpeg">
+<img src="hai.jpeg">
+<img src="hallo.jpeg">
+<img src="smile.jpeg">
+<img src="gue.jpeg">
+<img src="gue2.jpeg">
+<img src="gue3.jpeg">
+<img src="gue4.jpeg">
+<img src="gue5.jpeg">
+</div>
+</section>
+
+<section>
+<div class="spotify-card reveal">
+<h3>Songs That Stay With Me 🎧</h3>
+<p>music that accompanies my little world</p>
+
+<iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/72irYhbCSVqBZWqT1iNGD8?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+</section>
+
+<section>
+<div class="dream reveal">
+<h2>
+“I want to create beautiful things.”
+</h2>
+
+<p>
+A girl with big dreams in the digital world — learning, growing, and turning ideas into something beautiful every day 💗
+</p>
+</div>
+</section>
+
+<section>
+<div class="title reveal">
+<h2>My Mood</h2>
+<p>little emotions & personality ✨</p>
+</div>
+
+<div class="mood-status reveal">
+
+<div class="mood-line">
+<div class="mood-info">
+<span>💗 Happy</span>
+<span>85%</span>
+</div>
+<div class="line-bg">
+<div class="line-fill happy"></div>
+</div>
+</div>
+
+<div class="mood-line">
+<div class="mood-info">
+<span>😢 Sad</span>
+<span>70%</span>
+</div>
+<div class="line-bg">
+<div class="line-fill sad"></div>
+</div>
+</div>
+
+<div class="mood-line">
+<div class="mood-info">
+<span>😶 Empty</span>
+<span>45%</span>
+</div>
+<div class="line-bg">
+<div class="line-fill empty"></div>
+</div>
+</div>
+
+<div class="mood-line">
+<div class="mood-info">
+<span>🤢 disgusting</span>
+<span>50%</span>
+</div>
+<div class="line-bg">
+<div class="line-fill disgust"></div>
+</div>
+</div>
+
+<div class="mood-line">
+<div class="mood-info">
+<span>😡 Angry</span>
+<span>35%</span>
+</div>
+<div class="line-bg">
+<div class="line-fill angry"></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="title reveal">
+<h2>Favorite Food & Drink</h2>
+<p>things i always crave 🌷</p>
+</div>
+
+<div class="favorite-grid">
+
+<div class="favorite-card reveal">
+<div class="favorite-icon">🌶️</div>
+<h3>Spicy Foods</h3>
+<p>I really love spicy foods because they make eating more exciting and addictive 😭✨</p>
+</div>
+
+<div class="favorite-card reveal">
+<div class="favorite-icon">🍜</div>
+<h3>Mie Ayam</h3>
+<p>One of my comfort foods ever — especially when it’s warm and super tasty 💗</p>
+</div>
+
+<div class="favorite-card reveal">
+<div class="favorite-icon">🍵</div>
+<h3>Matcha</h3>
+<p>Soft matcha vibes always make me feel calm, cozy, and aesthetic 🌸</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="title reveal">
+<h2>Education</h2>
+<p>my school journey 🌸</p>
+</div>
+
+<div class="school-card reveal">
+<div class="school-glow"></div>
+<div class="school-content">
+<div class="school-icon">🎓</div>
+<div>
+<h3>SMKN 1 Pagelaran</h3>
+<p>
+I’m currently studying at SMKN 1 Pagelaran as a student in class X TKJ 1.
+I’m learning about technology, networking, and slowly exploring the digital world & web development ✨
+</p>
+
+<a href="https://smkn1pagelaran.sch.id/" target="_blank" class="school-button">
+Visit School Website
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="title reveal">
+<h2>Contact</h2>
+<p>let’s connect 🌷</p>
+</div>
+
+<div class="contact-grid">
+
+<a href="https://wa.me/6285795057576" class="contact-card reveal" target="_blank">
+<h3>📱 WhatsApp</h3>
+<p>Chat directly with me</p>
+</a>
+
+<a href="https://instagram.com/nisaaaatr_" class="contact-card reveal" target="_blank">
+<h3>📸 Instagram</h3>
+<p>@nisaaaatr_</p>
+</a>
+
+<a href="https://tiktok.com/@nisaaaimuc" class="contact-card reveal" target="_blank">
+<h3>🎵 TikTok</h3>
+<p>@nisaaaimuc</p>
+</a>
+
+<a href="mailto:nisatriutami339@gmail.com" class="contact-card reveal">
+<h3>💌 Email</h3>
+<p>nisatriutami339@gmail.com</p>
+</a>
+
+</div>
+</section>
+
+<a href="https://wa.me/6285795057576" target="_blank" class="floating-wa">💌</a>
+
+<footer>
+<h2>Nisatriutami</h2>
+<p>
+soft girl portfolio ✦ designed with love by nisa ✨
+</p>
+</footer>
+
+<script>
+
+/* CURSOR */
+
+const cursor = document.querySelector('.cursor');
+const dot = document.querySelector('.cursor-dot');
+
+window.addEventListener('mousemove',(e)=>{
+
+cursor.style.left = e.clientX + 'px';
+cursor.style.top = e.clientY + 'px';
+
+dot.style.left = e.clientX + 'px';
+dot.style.top = e.clientY + 'px';
+
+});
+
+/* TYPING */
+
+const text = "web developer ✦ ui designer ✦ dreamer";
+let i = 0;
+
+function typing(){
+
+if(i < text.length){
+document.querySelector('.typing').innerHTML += text.charAt(i);
+i++;
+setTimeout(typing,80);
+}
+
+}
+
+typing();
+
+/* REVEAL */
+
+function reveal(){
+
+const reveals = document.querySelectorAll('.reveal');
+
+for(let i=0;i<reveals.length;i++){
+
+const windowHeight = window.innerHeight;
+const elementTop = reveals[i].getBoundingClientRect().top;
+
+if(elementTop < windowHeight - 80){
+reveals[i].classList.add('active');
+}
+
+}
+
+}
+
+window.addEventListener('scroll',reveal);
+reveal();
+
+/* ABOUT SCROLL EFFECT */
+
+const aboutText = document.querySelector('.about-text-scroll');
+
+window.addEventListener('scroll',()=>{
+
+const sectionTop = aboutText.getBoundingClientRect().top;
+const trigger = window.innerHeight - 100;
+
+if(sectionTop < trigger){
+aboutText.classList.add('active-scroll');
+}
+
+});
+
+/* SPARKLES */
+
+setInterval(()=>{
+
+const sparkle = document.createElement('div');
+sparkle.classList.add('sparkle');
+
+document.body.appendChild(sparkle);
+
+sparkle.style.left = Math.random()*window.innerWidth+'px';
+sparkle.style.top = Math.random()*window.innerHeight+'px';
+
+setTimeout(()=>{
+sparkle.remove();
+},5000);
+
+},400);
+
+
+
+/* MUSIC */
+
+const music = document.getElementById('bg-music');
+const musicText = document.getElementById('music-text');
+
+function toggleMusic(){
+
+if(music.paused){
+music.play();
+musicText.innerHTML = 'Pause Music';
+}else{
+music.pause();
+musicText.innerHTML = 'Play Music';
+}
+
+}
+
+/* FLOWER PETALS */
+
+for(let i=0;i<20;i++){
+
+const petal = document.createElement('div');
+petal.classList.add('petal');
+
+petal.style.left = Math.random()*100 + 'vw';
+petal.style.animationDuration = (Math.random()*10+8) + 's';
+petal.style.opacity = Math.random();
+
+document.body.appendChild(petal);
+
+}
+
+</script>
+
+
+
+<!-- MUSIC PLAYER -->
+
+<div class="music-player" onclick="toggleMusic()">
+<div class="music-icon">🎧</div>
+<span id="music-text">Play Music</span>
+</div>
+
+<audio id="bg-music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+
+
+<!-- PIXEL BUNNIES -->
+
+<div class="pixel-bunny bunny1">🐰</div>
+<div class="pixel-bunny bunny2">🐇</div>
+<div class="pixel-bunny bunny3">🐰</div>
+
+</body>
+</html>
+
